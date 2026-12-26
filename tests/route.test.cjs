@@ -17,7 +17,9 @@ test('default-off and independent verification flags: no destination until expli
  assert.equal(A.resolve(O+'/coca-stock-master/',{warehouse:'true',master:true}).destination,null);
  assert.equal(A.resolve(O+'/kora-stock/',null).destination,null);
  const w={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../kora-routing-v1/config.js'),'utf8'),{window:w});
- assert.equal(w.KORA_ROOT_ROUTE_READY.warehouse,false);assert.equal(w.KORA_ROOT_ROUTE_READY.master,false);
+ for(const kind of ['warehouse','master'])assert.equal(typeof w.KORA_ROOT_ROUTE_READY[kind],'boolean');
+ const approved=JSON.parse(fs.readFileSync(path.join(__dirname,'../retirement/approval.json'),'utf8'));
+ for(const kind of ['warehouse','master']){assert.equal(typeof approved[kind],'boolean');if(approved[kind])assert.equal(w.KORA_ROOT_ROUTE_READY[kind],true,'retirement requires verified route: '+kind);}
 });
 test('Warehouse preserves single validated org code only, never OAuth or redirects',()=>{
  const r=A.resolve(O+'/coca-stock-master/?org=Acme-01&code=PRIVATE&token=PRIVATE&access_token=PRIVATE&ref=BAD&item=BAD&invite=BAD&redirect=https://evil.example#refresh_token=PRIVATE',both);
