@@ -1,0 +1,6 @@
+{
+  "protocol": "kora-pages-root-routing-v1",
+  "purpose": "static-root-route-verification",
+  "mode": "explicit-click-independent-readiness",
+  "not_app_deployment_proof": true
+}
