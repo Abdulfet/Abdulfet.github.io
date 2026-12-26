@@ -1,0 +1,21 @@
+name: Routing review (no deployment)
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/route.test.cjs tests/retirement.test.cjs
+      - run: node scripts/stage-site.cjs
+      - name: Verify staged retirement files match the explicit flags
+        run: |
+          node -e "const f=require('node:fs'), approved=require('./retirement/approval.json'); for (const [k,p] of [['warehouse','coca-stock-master'],['master','kora-stock']]) if (f.existsSync('_site/'+p+'/sw.js') !== approved[k]) process.exit(1)"

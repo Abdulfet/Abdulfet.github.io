@@ -1,0 +1,9 @@
+# Review only: old-path worker transition
+
+Both retirement flags are false. This branch does not deploy a worker. The stage script refuses to publish a worker unless its own destination flag is true and its own explicit retirement flag is also true. No origin-root service worker is installed. A later activation is an independent operational change.
+
+Why: an existing pinned/cached old service worker can launch its old operational shell even when the new root-route file is available. On an online browser after replacement of the exact old registration, the candidate worker accepts only the neutral bridge and blocks obsolete fetches. On an unreachable origin it presents a data-preserving, non-operational recovery page. It neither clears caches nor changes persistent storage. The current application and prior cached files are not deleted from the device.
+
+This does not update a dormant or offline phone. Before cutover, pause operations, confirm every original device is online, review local drafts and authoritative posted records, reconcile pending/failed queues, confirm backup/restore and close all old operational windows. Deploy approved path-capable application releases first; verify old links and installed app identifiers. Rename one project independently; verify the exact new target, app identity, default-off login and static asset hashes before enabling its route and retirement flags. Verify old-path service-worker replacement in the original device profile and validate the new route before resuming posting. Never clear app data or uninstall to force a migration. Stop if any device cannot be reconciled. A root bridge and this worker do not prove real-device safety or a live database's replay behavior.
+
+This candidate is not a replacement for app release review, owner approval, operating pause, or physical-device verification.
