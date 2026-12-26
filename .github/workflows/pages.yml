@@ -25,13 +25,9 @@ jobs:
         with:
           node-version: '22'
       - name: Verify safe exact-path routing
-        run: node --test tests/route.test.cjs
+        run: node --test tests/route.test.cjs tests/retirement.test.cjs
       - name: Stage static public files only
-        run: |
-          rm -rf _site
-          mkdir -p _site
-          cp .nojekyll index.html 404.html kora-route-verification.html kora-route-verification.json _site/
-          cp -r coca-stock-master kora-stock kora-routing-v1 _site/
+        run: node scripts/stage-site.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
