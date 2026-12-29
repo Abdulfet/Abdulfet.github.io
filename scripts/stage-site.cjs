@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');
 const out=path.join(root,'_site');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const copy=p=>{const dest=path.join(out,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,p),dest);};
-const assets=['.nojekyll','index.html','404.html','kora-route-verification.html','kora-route-verification.json','coca-stock-master/index.html','kora-stock/index.html','kora-stock/auth-onboarding.html','kora-routing-v1/config.js','kora-routing-v1/route-core.js','kora-routing-v1/route-ui.js','kora-routing-v1/site.css'];
+const assets=['.nojekyll','index.html','404.html','kora-route-verification.html','kora-route-verification.json','coca-stock-master/index.html','kora-stock/index.html','kora-stock/auth-onboarding.html','kora-routing-v1/config.js','kora-routing-v1/route-core.js','kora-routing-v1/route-ui.js','kora-routing-v1/site.css','.well-known/assetlinks.json','korastock-mobile-auth/google.html'];
 function plan(approval,ready){
  const workerPaths=[];
  for(const [kind,old] of [['warehouse','coca-stock-master'],['master','kora-stock']]){
