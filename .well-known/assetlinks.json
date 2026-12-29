@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.korastock.warehouse",
+      "sha256_cert_fingerprints": [
+        "2E:BE:6C:37:FB:C5:6B:1C:71:34:F8:CD:59:22:B6:0E:D2:D8:CC:4F:9B:97:3D:F1:56:3C:E9:5D:C1:5A:30:FE"
+      ]
+    }
+  }
+]
